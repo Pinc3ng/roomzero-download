@@ -2,7 +2,9 @@
 
 Psychological survival horror made with Godot. Escape the Kessler Deep Research Annex while **Subject 0** hunts you through the vents.
 
-## ⬇️ [Download page: pinc3ng.github.io/roomzero-download](https://pinc3ng.github.io/roomzero-download/)
+## [Download ROOMZERO](https://playroomzero.vercel.app/)
+
+The same download page is also available on [GitHub Pages](https://pinc3ng.github.io/roomzero-download/).
 
 Direct links to the newest build:
 
@@ -19,4 +21,4 @@ Scan to open the page on a phone:
 The builds are updated automatically whenever the game changes. This repository only holds the download page;
 the game's source code is private.
 
-Created by Vincent, Leonardo Angkasa and Giliant Chandra. Fonts: Archivo, IBM Plex Sans and IBM Plex Mono (SIL Open Font License, Google Fonts).
+Created by Vincent, Leonardo Angkasa and Giliant Chandra. The download page uses Barlow Condensed, Inter, and Noto Sans SC from Google Fonts under the SIL Open Font License.

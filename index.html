@@ -1,153 +1,167 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ROOMZERO</title>
-<meta name="description" content="Survival horror psikologis. Download gratis untuk Windows, Android dan iOS.">
-<meta name="theme-color" content="#0a0e0f">
-<meta property="og:title" content="ROOMZERO">
-<meta property="og:description" content="Kessler Deep Research Annex. Download gratis untuk Windows, Android dan iOS.">
-<meta property="og:image" content="https://pinc3ng.github.io/roomzero-download/assets/hero.jpg">
-<link rel="icon" href="assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="styles.css?v=6">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ROOMZERO — Survival Horror Psikologis</title>
+  <meta name="description" content="Keluar dari Kessler Deep Research Annex. Survival horror psikologis untuk Windows, Android, dan iOS.">
+  <meta name="theme-color" content="#101010">
+  <meta property="og:title" content="ROOMZERO">
+  <meta property="og:description" content="Keluar dari Kessler Deep Research Annex. Unduh ROOMZERO untuk Windows, Android, dan iOS.">
+  <meta property="og:image" content="https://playroomzero.vercel.app/assets/key-art.webp">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/key-art.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="main.js?v=7" defer></script>
 </head>
-<body>
-
-<header class="bar" id="bar">
-  <a class="mark" href="#top" data-scroll>ROOMZERO</a>
-  <nav class="bar-nav" aria-label="Bagian">
-    <a href="#denah" data-scroll>Denah</a>
-    <a href="#penghuni" data-scroll>Penghuni</a>
-    <a href="#unduh" data-scroll class="bar-get">Unduh</a>
-  </nav>
-</header>
-
-<section class="hero" id="top">
-  <div class="hero-media" aria-hidden="true"><img src="assets/hero.jpg" alt=""></div>
-  <div class="hero-inner">
-    <p class="code" data-in>B1-00 · Observation</p>
-    <h1 class="title" id="title">ROOMZERO</h1>
-    <p class="lede" data-in>Kessler Deep Research Annex ditutup sejak insiden itu. Kamu turun untuk mencari jalan keluar. Subject 0 sudah menunggu di ventilasi.</p>
-    <ul class="quick" id="quick" data-in>
-      <li><a href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.exe" data-platform="windows"><span>Windows</span><em data-size="ROOMZERO.exe">.exe</em></a></li>
-      <li><a href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.apk" data-platform="android"><span>Android</span><em data-size="ROOMZERO.apk">.apk</em></a></li>
-      <li><a href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO-unsigned.ipa" data-platform="ios"><span>iOS</span><em data-size="ROOMZERO-unsigned.ipa">.ipa</em></a></li>
-    </ul>
-  </div>
-</section>
-
-<main>
-  <section class="brief wrap">
-    <p class="code">Catatan lapangan</p>
-    <p class="brief-text" id="brief">Sepuluh lantai riset yang ditinggalkan. Ruangan dan kode pintu berubah setiap kali kamu masuk. Kumpulkan dokumen, pecahkan kunci, sembunyi di loker saat langkahnya mendekat. Main sendiri, atau ajak dua teman lewat kode room.</p>
-  </section>
-
-  <section class="directory" id="denah">
-    <div class="wrap">
-      <div class="head">
-        <h2>Denah</h2>
-        <p class="code">10 lokasi</p>
-      </div>
-      <ol class="floors" id="floors"></ol>
-    </div>
-    <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
-  </section>
-
-  <section class="residents" id="penghuni">
-    <div class="wrap res-grid">
-      <div class="res-stage" aria-hidden="true">
-        <img src="assets/creatures/zombie.png" alt="" class="on">
-        <img src="assets/creatures/nurse.png" alt="">
-        <img src="assets/creatures/butcher.png" alt="">
-        <img src="assets/creatures/crawler.png" alt="">
-      </div>
-      <div class="res-list">
-        <div class="head"><h2>Penghuni</h2></div>
-        <article class="res" data-i="0">
-          <img src="assets/creatures/zombie.png" alt="The Hollow" class="res-thumb" loading="lazy">
-          <p class="code">Subject 0</p><h3>The Hollow</h3>
-          <p>Kurus dan cepat. Ia mendengar pintu yang dibuka terburu-buru.</p>
-        </article>
-        <article class="res" data-i="1">
-          <img src="assets/creatures/nurse.png" alt="The Nurse" class="res-thumb" loading="lazy">
-          <p class="code">Bangsal</p><h3>The Nurse</h3>
-          <p>Diam selama kamu menatapnya. Bergerak saat kamu berpaling.</p>
-        </article>
-        <article class="res" data-i="2">
-          <img src="assets/creatures/butcher.png" alt="The Butcher" class="res-thumb" loading="lazy">
-          <p class="code">Ruang pendingin</p><h3>The Butcher</h3>
-          <p>Lambat dan berat. Pintu yang terkunci tidak menahannya lama.</p>
-        </article>
-        <article class="res" data-i="3">
-          <img src="assets/creatures/crawler.png" alt="The Crawler" class="res-thumb" loading="lazy">
-          <p class="code">Saluran</p><h3>The Crawler</h3>
-          <p>Buta. Ia menemukanmu lewat suara langkah.</p>
-        </article>
+<body id="top">
+  <a class="skip" href="#main" data-text="skip">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="frame header-layout">
+      <a class="wordmark" href="#top" aria-label="ROOMZERO">ROOM<span>ZERO</span></a>
+      <nav class="site-nav" aria-label="Navigasi utama" data-label="nav">
+        <a href="#game" data-text="navGame">Game</a>
+        <a href="#denah" data-text="navMaps">Lokasi</a>
+        <a href="#penghuni" data-text="navEntities">Entitas</a>
+      </nav>
+      <div class="header-actions">
+        <label class="language">
+          <span class="sr-only" data-text="language">Pilih bahasa</span>
+          <select id="language">
+            <option value="id" lang="id">Indonesia</option>
+            <option value="en" lang="en">English</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          </select>
+        </label>
+        <a class="header-download" href="#unduh" data-text="navDownload">Unduh</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="get wrap" id="unduh">
-    <div class="head">
-      <h2>Unduh</h2>
-      <p class="code" id="ver">Versi terbaru</p>
-    </div>
-    <ul class="files" id="files">
-      <li class="file" data-platform="windows">
-        <a href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.exe">
-          <span class="f-name">Windows</span>
-          <span class="f-meta"><code>ROOMZERO.exe</code><span data-size="ROOMZERO.exe"></span></span>
-          <span class="f-arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="f-note">Satu file, langsung jalan. Jika muncul "Windows protected your PC", pilih More info lalu Run anyway.</p>
-      </li>
-      <li class="file" data-platform="android">
-        <a href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.apk">
-          <span class="f-name">Android</span>
-          <span class="f-meta"><code>ROOMZERO.apk</code><span data-size="ROOMZERO.apk"></span></span>
-          <span class="f-arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="f-note">Izinkan pemasangan dari sumber tidak dikenal. Hapus dulu versi dari sumber lain jika ada.</p>
-      </li>
-      <li class="file" data-platform="ios">
-        <a href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO-unsigned.ipa">
-          <span class="f-name">iOS</span>
-          <span class="f-meta"><code>ROOMZERO-unsigned.ipa</code><span data-size="ROOMZERO-unsigned.ipa"></span></span>
-          <span class="f-arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="f-note">Pasang lewat AltStore atau Sideloadly dengan Apple ID. Dengan Apple ID gratis, pasang ulang tiap 7 hari.</p>
-      </li>
-    </ul>
-
-    <div class="scan">
-      <img src="assets/qr.svg" alt="Kode QR ke halaman ini" width="148" height="148">
-      <div>
-        <p class="scan-title">Buka di ponsel</p>
-        <p class="scan-text">Arahkan kamera ke kode ini, lalu pilih file untuk perangkatmu.</p>
-        <p class="scan-actions">
-          <a href="assets/qr.png" download="ROOMZERO-QR.png">Simpan QR</a>
-          <button type="button" id="copy">Salin tautan</button>
-        </p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/key-art.webp" width="1600" height="900" alt="" fetchpriority="high">
+      <div class="frame hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" data-text="genre">Survival horror psikologis</p>
+          <h1 id="hero-title">ROOMZERO</h1>
+          <p class="hero-tagline" data-text="heroLine">Sesuatu masih hidup di bawah sana.</p>
+          <p class="hero-detail" data-text="heroDetail">Kessler Deep Research Annex sudah ditutup. Di balik pintu yang terkunci, Subject 0 masih memburu siapa pun yang masuk.</p>
+          <div class="hero-actions">
+            <a class="button button-red" href="#unduh"><span data-text="heroDownload">Unduh gratis</span><span aria-hidden="true">↓</span></a>
+            <a class="quiet-link" href="#game" data-text="heroExplore">Kenali gamenya</a>
+          </div>
+        </div>
+        <p class="hero-platforms">Windows <span aria-hidden="true">/</span> Android <span aria-hidden="true">/</span> iOS</p>
       </div>
+    </section>
+
+    <section class="overview section" id="game" aria-labelledby="game-title">
+      <div class="frame overview-layout">
+        <h2 id="game-title" data-text="gameTitle">Keluar dari Kessler.</h2>
+        <div>
+          <p class="section-body" data-text="gameBody">Susuri fasilitas yang ditinggalkan, baca dokumen temuanmu, dan pecahkan teka-teki untuk membuka jalan keluar. Tata ruang dan kode pintu bisa berubah di setiap permainan.</p>
+          <ul class="game-details">
+            <li><span data-text="firstPerson">Sudut pandang orang pertama</span></li>
+            <li><span data-text="coop">Solo atau co-op hingga 3 pemain</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section locations" id="denah" aria-labelledby="maps-title">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="maps-title" data-text="mapsTitle">Lokasi</h2>
+          <p class="eyebrow" data-text="mapCount">10 map</p>
+        </div>
+        <div class="map-browser">
+          <figure class="map-view" id="map-view" aria-live="polite" aria-atomic="true">
+            <img id="map-image" src="assets/maps/map_0.jpg" alt="Night Shift" width="960" height="540" loading="lazy">
+            <figcaption>
+              <h3 id="map-name">Night Shift</h3>
+              <p id="map-description">Mulai dari pintu masuk dan cari jalan ke ruang inti fasilitas.</p>
+            </figcaption>
+          </figure>
+          <ol class="map-list" id="map-list" aria-label="Pilih lokasi" data-label="mapSelection"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section entities" id="penghuni" aria-labelledby="entities-title">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="entities-title" data-text="entitiesTitle">Mereka yang memburu</h2>
+        </div>
+        <div class="entity-browser">
+          <div class="entity-info">
+            <div id="entity-view" aria-live="polite" aria-atomic="true">
+              <p class="eyebrow" id="entity-tag">Subject 0</p>
+              <h3 id="entity-name">The Hollow</h3>
+              <p id="entity-description">Ia melihat cahaya sentermu dan mendengar langkah larimu. Berjongkoklah dalam gelap untuk bersembunyi.</p>
+            </div>
+            <div class="entity-list" id="entity-list" role="group" aria-label="Pilih entitas" data-label="entitySelection"></div>
+          </div>
+          <div class="entity-art">
+            <img id="entity-image" src="assets/creatures/zombie.webp" alt="The Hollow" width="512" height="640" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section downloads" id="unduh" aria-labelledby="downloads-title">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="downloads-title" data-text="downloadTitle">Unduh ROOMZERO</h2>
+          <p class="eyebrow" id="release-date" data-text="latest">Rilis terbaru</p>
+        </div>
+        <ul class="download-list" id="download-list">
+          <li class="download-card" data-platform="windows">
+            <h3>Windows</h3>
+            <p data-text="windowsNote">File EXE yang bisa langsung dijalankan.</p>
+            <a class="download-link" href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.exe">
+              <span><span data-text="windowsAction">Unduh EXE</span><small data-file="ROOMZERO.exe"></small></span><span aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li class="download-card" data-platform="android">
+            <h3>Android</h3>
+            <p data-text="androidNote">Unduh APK dan buka filenya di perangkat Android.</p>
+            <a class="download-link" href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.apk">
+              <span><span data-text="androidAction">Unduh APK</span><small data-file="ROOMZERO.apk"></small></span><span aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li class="download-card" data-platform="ios">
+            <h3>iOS</h3>
+            <p data-text="iosNote">IPA tanpa tanda tangan untuk dipasang lewat AltStore atau Sideloadly.</p>
+            <a class="download-link" href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO-unsigned.ipa">
+              <span><span data-text="iosAction">Unduh IPA</span><small data-file="ROOMZERO-unsigned.ipa"></small></span><span aria-hidden="true">↓</span>
+            </a>
+          </li>
+        </ul>
+        <div class="share">
+          <img src="assets/qr.png" alt="Kode QR ke situs ROOMZERO" data-alt="qrAlt" width="88" height="88" loading="lazy">
+          <div>
+            <h3 data-text="shareTitle">Buka di ponsel</h3>
+            <div class="share-links">
+              <a href="assets/qr.png" download="ROOMZERO-QR.png" data-text="saveQr">Simpan QR</a>
+              <button type="button" id="copy" data-text="copy">Salin tautan</button>
+            </div>
+            <p class="sr-only" id="copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-layout">
+      <a class="wordmark" href="#top" aria-label="ROOMZERO">ROOM<span>ZERO</span></a>
+      <p>Vincent, Leonardo Angkasa, Giliant Chandra</p>
+      <a href="https://github.com/Pinc3ng/roomzero-download/releases" data-text="releases">Riwayat rilis</a>
     </div>
-  </section>
-</main>
-
-<footer class="foot wrap">
-  <span>Vincent, Leonardo Angkasa, Giliant Chandra</span>
-  <a href="https://github.com/Pinc3ng/roomzero-download/releases/latest">Semua rilis</a>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
-<script src="main.js?v=6"></script>
+  </footer>
 </body>
 </html>

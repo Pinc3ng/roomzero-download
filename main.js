@@ -1,158 +1,278 @@
-// ROOMZERO site. Lenis for scrolling, GSAP (ScrollTrigger, SplitText) for the few scroll moments,
-// Motion for the springs on the download arrows. Everything reads fine with scripts off.
 (() => {
-  const REPO = "Pinc3ng/roomzero-download";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(pointer: fine)").matches;
+  const releaseUrl = "https://api.github.com/repos/Pinc3ng/roomzero-download/releases/latest";
+  const mapNames = ["Night Shift", "Cold Storage", "Paper Trail", "Meltdown", "Blackout", "Sewer Line", "Radio Tower", "Hospital Wing", "Mine Shaft", "Archive Vault"];
+  const entityFiles = ["zombie", "nurse", "butcher", "crawler", "kuyang", "pocong"];
+  const entityNames = ["The Hollow", "The Nurse", "The Butcher", "The Crawler", "Kuyang", "Pocong"];
+  const entityTags = ["Subject 0", "Hospital Wing", "Cold Storage", "Sewer Line", "Folklor", "Folklor"];
 
-  // Visitor's platform: marked in the hero links and the download list.
-  const ua = navigator.userAgent;
-  const mine = /android/i.test(ua) ? "android"
-    : (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) ? "ios"
-    : /windows/i.test(ua) ? "windows" : "";
-  if (mine) {
-    document.querySelectorAll('[data-platform="' + mine + '"]').forEach((el) => el.classList.add("mine"));
-    const row = document.querySelector('.file[data-platform="' + mine + '"]');
-    row.parentNode.prepend(row);
-    const q = document.querySelector('.quick a[data-platform="' + mine + '"]').parentNode;
-    q.parentNode.prepend(q);
-  }
-
-  // Floor directory: the ten maps in their in-game order.
-  const MAPS = ["Night Shift", "Cold Storage", "Paper Trail", "Meltdown", "Blackout", "Sewer Line", "Radio Tower",
-    "Hospital Wing", "Mine Shaft", "Archive Vault"];
-  const floors = document.getElementById("floors");
-  MAPS.forEach((name, i) => {
-    const li = document.createElement("li");
-    li.className = "floor";
-    li.dataset.img = "assets/maps/map_" + i + ".jpg";
-    const code = document.createElement("span");
-    code.className = "code";
-    code.textContent = "Map " + String(i + 1).padStart(2, "0");
-    const n = document.createElement("span");
-    n.className = "floor-name";
-    n.textContent = name;
-    const img = document.createElement("img");
-    img.className = "floor-thumb";
-    img.src = li.dataset.img;
-    img.alt = name;
-    img.loading = "lazy";
-    li.append(code, n, img);
-    floors.append(li);
-  });
-
-  // Sizes and version from the public release.
-  fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((rel) => {
-      for (const a of rel.assets || []) {
-        const mb = Math.round(a.size / 1048576) + " MB";
-        document.querySelectorAll('[data-size="' + a.name + '"]').forEach((el) => {
-          el.textContent = el.tagName === "EM" ? el.textContent.split(" ")[0] + " · " + mb : mb;
-        });
-      }
-      const newest = (rel.assets || []).reduce((t, a) => (a.updated_at > t ? a.updated_at : t), rel.published_at || "");
-      const date = new Date(newest).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-      document.getElementById("ver").textContent = (rel.name || "").replace(/^ROOMZERO\s*/i, "Versi ") + " · " + date;
-    })
-    .catch(() => {});
-
-  const copy = document.getElementById("copy");
-  copy.addEventListener("click", () => {
-    const here = location.origin + location.pathname.replace(/index\.html$/, "");          // GitHub Pages or Vercel, whichever is open
-    navigator.clipboard.writeText(here)
-      .then(() => { copy.textContent = "Tersalin"; setTimeout(() => (copy.textContent = "Salin tautan"), 1600); })
-      .catch(() => { copy.textContent = here.replace(/^https?:\/\//, ""); });
-  });
-
-  // Residents: the sticky portrait follows whichever entry is in the middle of the screen.
-  const stage = [...document.querySelectorAll(".res-stage img")];
-  const entries = [...document.querySelectorAll(".res")];
-  const show = (i) => {
-    stage.forEach((im, k) => im.classList.toggle("on", k === i));
-    entries.forEach((e, k) => e.classList.toggle("on", k === i));
+  const languages = {
+    id: {
+      locale: "id-ID", title: "ROOMZERO — Survival Horror Psikologis",
+      description: "Keluar dari Kessler Deep Research Annex. Survival horror psikologis untuk Windows, Android, dan iOS.",
+      skip: "Lewati ke konten", nav: "Navigasi utama", language: "Pilih bahasa", navGame: "Game", navMaps: "Lokasi", navEntities: "Entitas", navDownload: "Unduh",
+      genre: "Survival horror psikologis", heroLine: "Sesuatu masih hidup di bawah sana.",
+      heroDetail: "Kessler Deep Research Annex sudah ditutup. Di balik pintu yang terkunci, Subject 0 masih memburu siapa pun yang masuk.",
+      heroDownload: "Unduh gratis", heroExplore: "Kenali gamenya", gameTitle: "Keluar dari Kessler.",
+      gameBody: "Susuri fasilitas yang ditinggalkan, baca dokumen temuanmu, dan pecahkan teka-teki untuk membuka jalan keluar. Tata ruang dan kode pintu bisa berubah di setiap permainan.",
+      firstPerson: "Sudut pandang orang pertama", coop: "Solo atau co-op hingga 3 pemain",
+      mapsTitle: "Lokasi", mapCount: "10 map", mapSelection: "Pilih lokasi", entitiesTitle: "Mereka yang memburu", entitySelection: "Pilih entitas",
+      downloadTitle: "Unduh ROOMZERO", latest: "Rilis terbaru",
+      windowsNote: "File EXE yang bisa langsung dijalankan.", androidNote: "Unduh APK dan buka filenya di perangkat Android.", iosNote: "IPA tanpa tanda tangan untuk dipasang lewat AltStore atau Sideloadly.",
+      windowsAction: "Unduh EXE", androidAction: "Unduh APK", iosAction: "Unduh IPA",
+      shareTitle: "Buka di ponsel", qrAlt: "Kode QR ke situs ROOMZERO", saveQr: "Simpan QR", copy: "Salin tautan", copied: "Tautan tersalin", manualCopy: "Salin alamat ini", releases: "Riwayat rilis",
+      maps: [
+        "Mulai dari pintu masuk dan cari jalan ke ruang inti fasilitas.",
+        "Kumpulkan sampel di gudang pendingin dan nyalakan lift barang.",
+        "Telusuri arsip dan meja-meja kantor untuk menyusun kode direktur.",
+        "Pulihkan aliran pendingin sebelum hitung mundur habis.",
+        "Pulihkan daya dan cari suplai udara di sayap yang padam.",
+        "Surutkan air di saluran dan temukan jalan menuju pintu keluar.",
+        "Sambungkan pemancar dan kirim panggilan darurat dari menara.",
+        "Baca catatan pasien dan cari cara keluar dari bangsal.",
+        "Pasang bahan peledak di titik yang ditandai dan keluar sebelum runtuh.",
+        "Baca rekaman arsip dan susun petunjuk untuk membuka pintu brankas."
+      ],
+      entities: [
+        "Ia melihat cahaya sentermu dan mendengar langkah larimu. Berjongkoklah dalam gelap untuk bersembunyi.",
+        "Ia berhenti saat kamu melihatnya. Begitu kamu berpaling, ia bergerak lagi.",
+        "Langkahnya berat. Pintu yang terkunci pun bisa ia dobrak.",
+        "Ia buta dan memburu lewat suara. Berjalanlah pelan.",
+        "Kepala melayang dengan rambut basah panjang dari cerita rakyat Indonesia.",
+        "Sosok berkafan dari cerita rakyat Indonesia. Ia bergerak dengan melompat."
+      ]
+    },
+    en: {
+      locale: "en-US", title: "ROOMZERO — Psychological Survival Horror",
+      description: "Escape the Kessler Deep Research Annex. Psychological survival horror for Windows, Android, and iOS.",
+      skip: "Skip to content", nav: "Main navigation", language: "Choose language", navGame: "Game", navMaps: "Locations", navEntities: "Entities", navDownload: "Download",
+      genre: "Psychological survival horror", heroLine: "Something is still alive down there.",
+      heroDetail: "The Kessler Deep Research Annex was sealed off. Behind locked doors, Subject 0 still hunts whoever comes inside.",
+      heroDownload: "Download free", heroExplore: "Explore the game", gameTitle: "Escape Kessler.",
+      gameBody: "Search the abandoned facility, piece together what happened, and solve puzzles to open a way out. Room layouts and door codes can change from one run to the next.",
+      firstPerson: "First-person survival", coop: "Solo or up to 3 players in co-op",
+      mapsTitle: "Locations", mapCount: "10 maps", mapSelection: "Choose a location", entitiesTitle: "What hunts you", entitySelection: "Choose an entity",
+      downloadTitle: "Download ROOMZERO", latest: "Latest release",
+      windowsNote: "A standalone Windows executable.", androidNote: "Download the APK and open it on your Android device.", iosNote: "Unsigned IPA for sideloading with AltStore or Sideloadly.",
+      windowsAction: "Download EXE", androidAction: "Download APK", iosAction: "Download IPA",
+      shareTitle: "Open on your phone", qrAlt: "QR code for the ROOMZERO website", saveQr: "Save QR", copy: "Copy link", copied: "Link copied", manualCopy: "Copy this address", releases: "Release history",
+      labels: ["Subject 0", "Hospital Wing", "Cold Storage", "Sewer Line", "Folklore", "Folklore"],
+      maps: [
+        "Start at the entrance and work your way to the heart of the facility.",
+        "Recover samples from cold storage and get the freight lift running.",
+        "Search the archives and office desks for the director’s code.",
+        "Restore the flow of coolant before the countdown ends.",
+        "Restore power and find a supply of air in the darkened wing.",
+        "Drain the flooded passages and find a route to the exit.",
+        "Bring the transmitter online and send a distress call from the tower.",
+        "Read the patient records and find a way out of the ward.",
+        "Set charges at the marked points and get out before the collapse.",
+        "Study the archive recordings and piece together the vault’s clues."
+      ],
+      entities: [
+        "It sees your flashlight and hears you run. Crouch in the dark to stay hidden.",
+        "She stops while you watch her. Look away and she starts moving again.",
+        "Every step is heavy. Even a locked door won’t hold him for long.",
+        "It is blind and hunts by sound. Walk quietly.",
+        "A floating head with long, wet hair from Indonesian folklore.",
+        "A shrouded figure from Indonesian folklore that moves in sudden hops."
+      ]
+    },
+    "zh-Hans": {
+      locale: "zh-CN", title: "ROOMZERO — 心理生存恐怖游戏",
+      description: "逃离凯斯勒地下研究设施。适用于 Windows、Android 和 iOS 的心理生存恐怖游戏。",
+      skip: "跳到正文", nav: "主导航", language: "选择语言", navGame: "游戏介绍", navMaps: "地点", navEntities: "怪物", navDownload: "下载",
+      genre: "心理生存恐怖", heroLine: "地下还有东西活着。",
+      heroDetail: "凯斯勒地下研究设施早已封闭。锁住的门后，零号实验体仍在猎杀每一个闯入者。",
+      heroDownload: "免费下载", heroExplore: "了解游戏", gameTitle: "逃离凯斯勒。",
+      gameBody: "探索废弃的研究设施，从散落的文件中拼凑真相，破解谜题，打开逃生通道。房间布局和门锁密码可能随每次游玩而改变。",
+      firstPerson: "第一人称生存体验", coop: "单人游玩或最多三人合作",
+      mapsTitle: "地点", mapCount: "10 张地图", mapSelection: "选择地点", entitiesTitle: "追猎者", entitySelection: "选择怪物",
+      downloadTitle: "下载 ROOMZERO", latest: "最新版本",
+      windowsNote: "独立的 Windows 可执行文件。", androidNote: "下载 APK 后，在 Android 设备上打开安装。", iosNote: "未签名的 IPA，可通过 AltStore 或 Sideloadly 侧载。",
+      windowsAction: "下载 EXE", androidAction: "下载 APK", iosAction: "下载 IPA",
+      shareTitle: "在手机上打开", qrAlt: "ROOMZERO 网站二维码", saveQr: "保存二维码", copy: "复制链接", copied: "链接已复制", manualCopy: "请复制此地址", releases: "发行记录",
+      mapNames: ["夜班", "冷藏库", "档案追踪", "熔毁", "停电区", "下水道", "无线电塔", "医院病区", "矿井", "档案库"],
+      entityNames: ["空壳", "护士", "屠夫", "爬行者", "飞头鬼", "裹尸鬼"], labels: ["零号实验体", "医院病区", "冷藏库", "下水道", "印度尼西亚传说", "印度尼西亚传说"],
+      maps: [
+        "从入口出发，深入研究设施的核心区域。", "在冷藏库里收集样本，并启动货梯。", "搜索档案室和办公桌，找出主管设置的密码。",
+        "在倒计时结束前恢复冷却液循环。", "恢复供电，在一片漆黑的区域里寻找氧气。", "排出积水，找到通往出口的路。",
+        "恢复发射机运转，从塔上发出求救信号。", "查阅病历，寻找离开病区的方法。", "在标记处布置炸药，在坍塌前撤离。", "查看档案录像，拼凑打开档案库的线索。"
+      ],
+      entities: [
+        "它能看见手电筒的光，也能听见你奔跑。蹲在暗处躲避它。", "你盯着她时，她会停下。一旦移开视线，她就会继续前进。",
+        "它的脚步沉重，锁住的门也挡不了它多久。", "它看不见，只能循声追猎。放轻脚步。", "源自印度尼西亚民间传说，一颗披着湿漉长发、在空中漂浮的头颅。", "源自印度尼西亚民间传说，裹着尸布跳动的身影。"
+      ]
+    }
   };
-  show(0);
 
-  if (!window.gsap || reduce) {
-    const io = new IntersectionObserver((xs) => xs.forEach((x) => x.isIntersecting && show(+x.target.dataset.i)),
-      { rootMargin: "-45% 0px -45% 0px" });
-    entries.forEach((e) => io.observe(e));
-    return;
-  }
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const el = (id) => document.getElementById(id);
+  const languageSelect = el("language");
+  const mapImage = el("map-image");
+  const entityImage = el("entity-image");
+  const fileSizes = new Map();
+  let language = "id";
+  let mapIndex = 0;
+  let entityIndex = 0;
+  let timestamp = null;
 
-  const lenis = new Lenis({ duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 3) });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll("[data-scroll]").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      const id = a.getAttribute("href");
-      lenis.scrollTo(id === "#top" ? 0 : id, { offset: -10, duration: 1.6 });
-    }));
-
-  // One orchestrated opening: the window comes into focus, the name settles from wide to tight.
-  const title = new SplitText("#title", { type: "chars" });
-  gsap.timeline({ defaults: { ease: "expo.out" } })
-    .fromTo(".hero-media img", { scale: 1.12, filter: "blur(10px) brightness(.5)" }, { scale: 1, filter: "blur(0px) brightness(1)", duration: 2.6 }, 0)
-    .from(title.chars, { opacity: 0, x: (i) => (i - 3.5) * 28, duration: 1.8, stagger: 0.035 }, 0.25)
-    .from("[data-in]", { opacity: 0, y: 14, duration: 1.2, stagger: 0.12 }, 0.9);
-  gsap.to(".hero-media img", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-
-  // Field note: the words light up as they pass through the reading line.
-  const words = new SplitText("#brief", { type: "words", wordsClass: "w" }).words;
-  gsap.to(words, { opacity: 1, stagger: 0.08, ease: "none",
-    scrollTrigger: { trigger: "#brief", start: "top 75%", end: "bottom 45%", scrub: true } });
-
-  // Section heads and rows rise once, quietly.
-  gsap.utils.toArray(".head").forEach((h) =>
-    gsap.from(h.children, { y: 24, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: h, start: "top 85%" } }));
-  gsap.from(".floor", { y: 18, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: "#floors", start: "top 80%" } });
-  gsap.from(".file", { y: 18, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: "#files", start: "top 85%" } });
-
-  entries.forEach((e) => ScrollTrigger.create({ trigger: e, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && show(+e.dataset.i) }));
-
-  // Floor directory: a still of the map trails the pointer.
-  if (fine) {
-    const peek = document.getElementById("peek");
-    const pimg = peek.querySelector("img");
-    const px = gsap.quickTo(peek, "x", { duration: 0.6, ease: "power3" });
-    const py = gsap.quickTo(peek, "y", { duration: 0.6, ease: "power3" });
-    gsap.set(peek, { xPercent: -50, yPercent: -50, scale: 0.92 });
-    // Which row is under the pointer is checked on every move AND every scroll: scrolling moves the rows
-    // under a still pointer without firing pointerleave, which left the still stuck on screen.
-    let cx = -1, cy = -1, current = null;
-    const showRow = (f) => {
-      if (f === current) return;
-      current = f;
-      if (f) {
-        pimg.src = f.dataset.img;
-        gsap.to(peek, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", overwrite: "auto" });
-      } else {
-        gsap.to(peek, { opacity: 0, scale: 0.92, duration: 0.25, overwrite: "auto" });
-      }
-    };
-    const check = () => {
-      const el = cx < 0 ? null : document.elementFromPoint(cx, cy);
-      showRow(el ? el.closest(".floor") : null);
-    };
-    addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; px(cx + 200); py(cy); check(); }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => { cx = -1; showRow(null); });
-    lenis.on("scroll", check);
+  function addChoice(parent, css, index, wrapper, select) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = css;
+    if (wrapper) {
+      const ordinal = document.createElement("span");
+      ordinal.className = "ordinal";
+      ordinal.setAttribute("aria-hidden", "true");
+      ordinal.textContent = String(index + 1).padStart(2, "0");
+      button.append(ordinal);
+    }
+    const label = document.createElement("span");
+    button.append(label);
+    button.addEventListener("click", () => select(index));
+    if (wrapper) {
+      const row = document.createElement(wrapper);
+      row.append(button);
+      parent.append(row);
+    } else {
+      parent.append(button);
+    }
+    return { button, label };
   }
 
-  // Motion: the download arrow drops a little on hover, like a lift arriving.
-  if (window.Motion) {
-    const { animate, hover, press } = Motion;
-    hover(".file a", (el) => {
-      const arrow = el.querySelector(".f-arrow");
-      animate(arrow, { y: [0, 6, 0] }, { duration: 0.6, ease: "easeInOut" });
+  const mapChoices = mapNames.map((_, i) => addChoice(el("map-list"), "map-button", i, "li", (next) => {
+    mapIndex = next;
+    showMap();
+  }));
+  const entityChoices = entityNames.map((_, i) => addChoice(el("entity-list"), "entity-button", i, null, (next) => {
+    entityIndex = next;
+    showEntity();
+  }));
+
+  function showMap() {
+    const text = languages[language];
+    const names = text.mapNames ?? mapNames;
+    const picture = `assets/maps/map_${mapIndex}.jpg`;
+    if (mapImage.getAttribute("src") !== picture) mapImage.src = picture;
+    mapImage.alt = names[mapIndex];
+    el("map-name").textContent = names[mapIndex];
+    el("map-description").textContent = text.maps[mapIndex];
+    mapChoices.forEach(({ button, label }, i) => {
+      button.setAttribute("aria-pressed", String(i === mapIndex));
+      label.textContent = names[i];
     });
-    press(".file a, .quick a", (el) => { animate(el, { scale: 0.98 }, { type: "spring", stiffness: 500, damping: 30 });
-      return () => animate(el, { scale: 1 }, { type: "spring", stiffness: 500, damping: 30 }); });
   }
 
-  addEventListener("load", () => ScrollTrigger.refresh());
+  function showEntity() {
+    const text = languages[language];
+    const names = text.entityNames ?? entityNames;
+    const picture = `assets/creatures/${entityFiles[entityIndex]}.webp`;
+    if (entityImage.getAttribute("src") !== picture) entityImage.src = picture;
+    entityImage.alt = names[entityIndex];
+    el("entity-tag").textContent = (text.labels ?? entityTags)[entityIndex];
+    el("entity-name").textContent = names[entityIndex];
+    el("entity-description").textContent = text.entities[entityIndex];
+    entityChoices.forEach(({ button, label }, i) => {
+      button.setAttribute("aria-pressed", String(i === entityIndex));
+      label.textContent = names[i];
+    });
+  }
+
+  function showRelease() {
+    if (!timestamp) return;
+    const { locale, latest } = languages[language];
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(timestamp);
+    const size = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+    el("release-date").textContent = `${latest} · ${date}`;
+    for (const node of document.querySelectorAll("[data-file]")) {
+      const bytes = fileSizes.get(node.dataset.file);
+      if (Number.isFinite(bytes)) node.textContent = `${size.format(bytes / 1_000_000)} MB`;
+    }
+  }
+
+  function normalize(value) {
+    const code = value?.toLowerCase().split("-")[0];
+    return { id: "id", en: "en", zh: "zh-Hans" }[code];
+  }
+
+  function storedLanguage() {
+    try { return localStorage.getItem("roomzero-site-language"); }
+    catch { return null; }
+  }
+
+  function applyLanguage(next) {
+    language = next;
+    const text = languages[language];
+    document.documentElement.lang = language;
+    document.title = text.title;
+    document.querySelector('meta[name="description"]').content = text.description;
+    languageSelect.value = language;
+    for (const node of document.querySelectorAll("[data-text]")) node.textContent = text[node.dataset.text];
+    for (const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label", text[node.dataset.label]);
+    for (const node of document.querySelectorAll("[data-alt]")) node.alt = text[node.dataset.alt];
+    if (language === "zh-Hans" && !el("mandarin-font")) {
+      const font = document.createElement("link");
+      font.id = "mandarin-font";
+      font.rel = "stylesheet";
+      font.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap";
+      document.head.append(font);
+    }
+    el("copy-status").textContent = "";
+    showMap();
+    showEntity();
+    showRelease();
+  }
+
+  const address = new URL(location.href);
+  applyLanguage(normalize(address.searchParams.get("lang")) ?? normalize(storedLanguage()) ?? normalize(navigator.language) ?? "id");
+  languageSelect.addEventListener("change", () => {
+    const next = languageSelect.value;
+    applyLanguage(next);
+    try { localStorage.setItem("roomzero-site-language", next); }
+    catch { /* The selector still works when storage is unavailable. */ }
+    const url = new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url);
+  });
+
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const platform = /android/i.test(ua) ? "android" : ios ? "ios" : /windows/i.test(ua) ? "windows" : null;
+  if (platform) {
+    const card = document.querySelector(`[data-platform="${platform}"]`);
+    card.classList.add("for-device");
+    el("download-list").prepend(card);
+  }
+
+  fetch(releaseUrl).then(async (response) => {
+    if (!response.ok) return;
+    const release = await response.json();
+    const timestamps = [];
+    for (const asset of release.assets ?? []) {
+      fileSizes.set(asset.name, asset.size);
+      if (/\.(exe|apk|ipa)$/i.test(asset.name)) timestamps.push(Date.parse(asset.updated_at));
+    }
+    const latest = Math.max(...timestamps.filter(Number.isFinite));
+    if (Number.isFinite(latest)) timestamp = new Date(latest);
+    showRelease();
+  }).catch(() => { /* The download links work without release metadata. */ });
+
+  const copy = el("copy");
+  let resetCopy;
+  copy.addEventListener("click", async () => {
+    const url = new URL(location.href);
+    url.pathname = url.pathname.replace(/index\.html$/, "");
+    url.hash = "";
+    const status = el("copy-status");
+    clearTimeout(resetCopy);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      copy.textContent = languages[language].copied;
+      status.classList.add("sr-only");
+      status.textContent = copy.textContent;
+      resetCopy = setTimeout(() => { copy.textContent = languages[language].copy; }, 1600);
+    } catch {
+      status.classList.remove("sr-only");
+      status.textContent = `${languages[language].manualCopy} ${url.href}`;
+    }
+  });
 })();
