@@ -2,8 +2,8 @@
   const releaseUrl = "https://api.github.com/repos/Pinc3ng/roomzero-download/releases/latest";
   const mapNames = ["Night Shift", "Cold Storage", "Paper Trail", "Meltdown", "Blackout", "Sewer Line", "Radio Tower", "Hospital Wing", "Mine Shaft", "Archive Vault"];
   const entityFiles = ["zombie", "nurse", "butcher", "crawler", "kuyang", "pocong"];
-  const entityNames = ["The Hollow", "The Nurse", "The Butcher", "The Crawler", "Kuyang", "Pocong"];
-  const entityTags = ["Subject 0", "Hospital Wing", "Cold Storage", "Sewer Line", "Folklor", "Folklor"];
+  const entityNames = ["The Hollow", "The Nurse", "The Butcher", "The Crawler", "The Severed", "The Revenant"];
+  const entityTags = ["Subject 0", "Hospital Wing", "Cold Storage", "Sewer Line", "Archive Vault", "Mine Shaft"];
 
   const languages = {
     id: {
@@ -29,16 +29,16 @@
         "Surutkan air di saluran dan temukan jalan menuju pintu keluar.",
         "Sambungkan pemancar dan kirim panggilan darurat dari menara.",
         "Baca catatan pasien dan cari cara keluar dari bangsal.",
-        "Pasang bahan peledak di titik yang ditandai dan keluar sebelum runtuh.",
-        "Baca rekaman arsip dan susun petunjuk untuk membuka pintu brankas."
+        "Pasang bahan peledak di titik yang ditandai. The Revenant berkeliaran di terowongan.",
+        "Baca rekaman arsip untuk membuka pintu brankas. Dengarkan jeritan The Severed."
       ],
       entities: [
         "Ia melihat cahaya sentermu dan mendengar langkah larimu. Berjongkoklah dalam gelap untuk bersembunyi.",
         "Ia berhenti saat kamu melihatnya. Begitu kamu berpaling, ia bergerak lagi.",
         "Langkahnya berat. Pintu yang terkunci pun bisa ia dobrak.",
         "Ia buta dan memburu lewat suara. Berjalanlah pelan.",
-        "Kepala melayang dengan rambut basah panjang dari cerita rakyat Indonesia.",
-        "Sosok berkafan dari cerita rakyat Indonesia. Ia bergerak dengan melompat."
+        "Kepala melayang dari cerita rakyat Indonesia. Dengarkan jeritannya di Archive Vault.",
+        "Sosok berkafan dari cerita rakyat Indonesia. Tiap lompatannya menggema di Mine Shaft."
       ]
     },
     en: {
@@ -55,7 +55,6 @@
       windowsNote: "A standalone Windows executable.", androidNote: "Download the APK and open it on your Android device.", iosNote: "Unsigned IPA for sideloading with AltStore or Sideloadly.",
       windowsAction: "Download EXE", androidAction: "Download APK", iosAction: "Download IPA",
       shareTitle: "Open on your phone", qrAlt: "QR code for the ROOMZERO website", saveQr: "Save QR", copy: "Copy link", copied: "Link copied", manualCopy: "Copy this address", releases: "Release history",
-      labels: ["Subject 0", "Hospital Wing", "Cold Storage", "Sewer Line", "Folklore", "Folklore"],
       maps: [
         "Start at the entrance and work your way to the heart of the facility.",
         "Recover samples from cold storage and get the freight lift running.",
@@ -65,16 +64,16 @@
         "Drain the flooded passages and find a route to the exit.",
         "Bring the transmitter online and send a distress call from the tower.",
         "Read the patient records and find a way out of the ward.",
-        "Set charges at the marked points and get out before the collapse.",
-        "Study the archive recordings and piece together the vault’s clues."
+        "Set charges at the marked points while The Revenant patrols the tunnels.",
+        "Study the archive recordings and listen for The Severed as you piece together the vault’s clues."
       ],
       entities: [
         "It sees your flashlight and hears you run. Crouch in the dark to stay hidden.",
         "She stops while you watch her. Look away and she starts moving again.",
         "Every step is heavy. Even a locked door won’t hold him for long.",
         "It is blind and hunts by sound. Walk quietly.",
-        "A floating head with long, wet hair from Indonesian folklore.",
-        "A shrouded figure from Indonesian folklore that moves in sudden hops."
+        "A floating head from Indonesian folklore. Listen for its wail in Archive Vault.",
+        "A shrouded figure from Indonesian folklore. Each hop echoes through Mine Shaft."
       ]
     },
     "zh-Hans": {
@@ -92,15 +91,15 @@
       windowsAction: "下载 EXE", androidAction: "下载 APK", iosAction: "下载 IPA",
       shareTitle: "在手机上打开", qrAlt: "ROOMZERO 网站二维码", saveQr: "保存二维码", copy: "复制链接", copied: "链接已复制", manualCopy: "请复制此地址", releases: "发行记录",
       mapNames: ["夜班", "冷藏库", "档案追踪", "熔毁", "停电区", "下水道", "无线电塔", "医院病区", "矿井", "档案库"],
-      entityNames: ["空壳", "护士", "屠夫", "爬行者", "飞头鬼", "裹尸鬼"], labels: ["零号实验体", "医院病区", "冷藏库", "下水道", "印度尼西亚传说", "印度尼西亚传说"],
+      entityNames: ["空壳", "护士", "屠夫", "爬行者", "The Severed", "The Revenant"], labels: ["零号实验体", "医院病区", "冷藏库", "下水道", "档案库", "矿井"],
       maps: [
         "从入口出发，深入研究设施的核心区域。", "在冷藏库里收集样本，并启动货梯。", "搜索档案室和办公桌，找出主管设置的密码。",
         "在倒计时结束前恢复冷却液循环。", "恢复供电，在一片漆黑的区域里寻找氧气。", "排出积水，找到通往出口的路。",
-        "恢复发射机运转，从塔上发出求救信号。", "查阅病历，寻找离开病区的方法。", "在标记处布置炸药，在坍塌前撤离。", "查看档案录像，拼凑打开档案库的线索。"
+        "恢复发射机运转，从塔上发出求救信号。", "查阅病历，寻找离开病区的方法。", "在标记处布置炸药。The Revenant 正在隧道中巡游。", "查看档案录像，拼凑打开档案库的线索，并留意 The Severed 的哀嚎。"
       ],
       entities: [
         "它能看见手电筒的光，也能听见你奔跑。蹲在暗处躲避它。", "你盯着她时，她会停下。一旦移开视线，她就会继续前进。",
-        "它的脚步沉重，锁住的门也挡不了它多久。", "它看不见，只能循声追猎。放轻脚步。", "源自印度尼西亚民间传说，一颗披着湿漉长发、在空中漂浮的头颅。", "源自印度尼西亚民间传说，裹着尸布跳动的身影。"
+        "它的脚步沉重，锁住的门也挡不了它多久。", "它看不见，只能循声追猎。放轻脚步。", "源自印度尼西亚民间传说的漂浮头颅。留意它在档案库发出的哀嚎。", "源自印度尼西亚民间传说的裹尸布身影。它每次跳跃落地的响声都在矿井里回荡。"
       ]
     }
   };
