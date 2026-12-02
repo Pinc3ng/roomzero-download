@@ -118,13 +118,6 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = css;
-    if (wrapper) {
-      const ordinal = document.createElement("span");
-      ordinal.className = "ordinal";
-      ordinal.setAttribute("aria-hidden", "true");
-      ordinal.textContent = String(index + 1).padStart(2, "0");
-      button.append(ordinal);
-    }
     const label = document.createElement("span");
     button.append(label);
     button.addEventListener("click", () => select(index));
