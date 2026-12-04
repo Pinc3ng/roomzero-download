@@ -12,6 +12,7 @@
       skip: "Lewati ke konten", nav: "Navigasi utama", language: "Pilih bahasa", navGame: "Game", navMaps: "Lokasi", navEntities: "Entitas", navDownload: "Unduh",
       genre: "Survival horror psikologis", heroLine: "Sesuatu masih hidup di bawah sana.",
       heroDetail: "Kessler Deep Research Annex sudah ditutup. Di balik pintu yang terkunci, Subject 0 masih memburu siapa pun yang masuk.",
+      observationRoom: "Ruang observasi", gameplay: "Cuplikan gameplay", hospitalShot: "Koridor Hospital Wing terlihat dari sudut pandang pemain",
       heroDownload: "Unduh gratis", heroExplore: "Kenali gamenya", gameTitle: "Keluar dari Kessler.",
       gameBody: "Susuri fasilitas yang ditinggalkan, baca dokumen temuanmu, dan pecahkan teka-teki untuk membuka jalan keluar. Tata ruang dan kode pintu bisa berubah di setiap permainan.",
       firstPerson: "Sudut pandang orang pertama", coop: "Solo atau co-op hingga 3 pemain",
@@ -47,6 +48,7 @@
       skip: "Skip to content", nav: "Main navigation", language: "Choose language", navGame: "Game", navMaps: "Locations", navEntities: "Entities", navDownload: "Download",
       genre: "Psychological survival horror", heroLine: "Something is still alive down there.",
       heroDetail: "The Kessler Deep Research Annex was sealed off. Behind locked doors, Subject 0 still hunts whoever comes inside.",
+      observationRoom: "Observation room", gameplay: "Gameplay screenshot", hospitalShot: "Hospital Wing corridor viewed from the player’s perspective",
       heroDownload: "Download free", heroExplore: "Explore the game", gameTitle: "Escape Kessler.",
       gameBody: "Search the abandoned facility, piece together what happened, and solve puzzles to open a way out. Room layouts and door codes can change from one run to the next.",
       firstPerson: "First-person survival", coop: "Solo or up to 3 players in co-op",
@@ -82,6 +84,7 @@
       skip: "跳到正文", nav: "主导航", language: "选择语言", navGame: "游戏介绍", navMaps: "地点", navEntities: "怪物", navDownload: "下载",
       genre: "心理生存恐怖", heroLine: "地下还有东西活着。",
       heroDetail: "凯斯勒地下研究设施早已封闭。锁住的门后，零号实验体仍在猎杀每一个闯入者。",
+      observationRoom: "观察室", gameplay: "游戏实机截图", hospitalShot: "从玩家视角看到的医院病区走廊",
       heroDownload: "免费下载", heroExplore: "了解游戏", gameTitle: "逃离凯斯勒。",
       gameBody: "探索废弃的研究设施，从散落的文件中拼凑真相，破解谜题，打开逃生通道。房间布局和门锁密码可能随每次游玩而改变。",
       firstPerson: "第一人称生存体验", coop: "单人游玩或最多三人合作",
@@ -108,7 +111,9 @@
   const languageSelect = el("language");
   const mapImage = el("map-image");
   const entityImage = el("entity-image");
+  const fileLabels = [...document.querySelectorAll("[data-file]")];
   const fileSizes = new Map();
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let language = "id";
   let mapIndex = 0;
   let entityIndex = 0;
@@ -140,12 +145,31 @@
     showEntity();
   }));
 
+  async function showPicture(image, picture, alt) {
+    image.dataset.requested = picture;
+    image.dataset.caption = alt;
+    if (image.getAttribute("src") === picture) {
+      image.alt = alt;
+      return;
+    }
+    const next = new Image();
+    next.src = picture;
+    try { await next.decode(); }
+    catch { return; }
+    if (image.dataset.requested !== picture || image.getAttribute("src") === picture) return;
+    image.src = picture;
+    image.alt = image.dataset.caption;
+    if (!reducedMotion.matches) {
+      for (const animation of image.getAnimations()) animation.cancel();
+      image.animate([{ opacity: 0.76 }, { opacity: 1 }], { duration: 170, easing: "ease-out" });
+    }
+  }
+
   function showMap() {
     const text = languages[language];
     const names = text.mapNames ?? mapNames;
     const picture = `assets/maps/map_${mapIndex}.jpg`;
-    if (mapImage.getAttribute("src") !== picture) mapImage.src = picture;
-    mapImage.alt = names[mapIndex];
+    showPicture(mapImage, picture, names[mapIndex]);
     el("map-name").textContent = names[mapIndex];
     el("map-description").textContent = text.maps[mapIndex];
     mapChoices.forEach(({ button, label }, i) => {
@@ -158,8 +182,7 @@
     const text = languages[language];
     const names = text.entityNames ?? entityNames;
     const picture = `assets/creatures/${entityFiles[entityIndex]}.webp`;
-    if (entityImage.getAttribute("src") !== picture) entityImage.src = picture;
-    entityImage.alt = names[entityIndex];
+    showPicture(entityImage, picture, names[entityIndex]);
     el("entity-tag").textContent = (text.labels ?? entityTags)[entityIndex];
     el("entity-name").textContent = names[entityIndex];
     el("entity-description").textContent = text.entities[entityIndex];
@@ -175,7 +198,7 @@
     const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(timestamp);
     const size = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
     el("release-date").textContent = `${latest} · ${date}`;
-    for (const node of document.querySelectorAll("[data-file]")) {
+    for (const node of fileLabels) {
       const bytes = fileSizes.get(node.dataset.file);
       if (Number.isFinite(bytes)) node.textContent = `${size.format(bytes / 1_000_000)} MB`;
     }
@@ -232,16 +255,17 @@
   if (platform) {
     const card = document.querySelector(`[data-platform="${platform}"]`);
     card.classList.add("for-device");
-    el("download-list").prepend(card);
   }
 
   fetch(releaseUrl).then(async (response) => {
     if (!response.ok) return;
     const release = await response.json();
     const timestamps = [];
-    for (const asset of release.assets ?? []) {
+    for (const label of fileLabels) {
+      const asset = (release.assets ?? []).find(({ name }) => name === label.dataset.file);
+      if (!asset) continue;
       fileSizes.set(asset.name, asset.size);
-      if (/\.(exe|apk|ipa)$/i.test(asset.name)) timestamps.push(Date.parse(asset.updated_at));
+      timestamps.push(Date.parse(asset.updated_at));
     }
     const latest = Math.max(...timestamps.filter(Number.isFinite));
     if (Number.isFinite(latest)) timestamp = new Date(latest);

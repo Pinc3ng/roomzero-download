@@ -10,14 +10,13 @@
   <meta property="og:description" content="Keluar dari Kessler Deep Research Annex. Unduh ROOMZERO untuk Windows, Android, dan iOS.">
   <meta property="og:image" content="https://playroomzero.vercel.app/assets/key-art.webp">
   <link rel="icon" href="assets/icon.png">
-  <link rel="preload" href="assets/hero.jpg" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="main.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="main.js?v=9" defer></script>
 </head>
-<body id="top">
+<body class="download-site" id="top">
   <a class="skip" href="#main" data-text="skip">Lewati ke konten</a>
   <header class="site-header">
     <div class="frame header-layout">
@@ -41,9 +40,11 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-art" src="assets/hero.jpg" width="1600" height="900" alt="" fetchpriority="high">
+      <img class="hero-art" src="assets/observation-room.webp"
+        srcset="assets/observation-room-small.webp 800w, assets/observation-room.webp 1600w"
+        sizes="(max-width: 720px) 100vw, 78vw" width="1600" height="900" alt="" fetchpriority="high">
       <div class="frame hero-layout">
         <div class="hero-copy">
           <p class="eyebrow" data-text="genre">Survival horror psikologis</p>
@@ -52,23 +53,32 @@
           <p class="hero-detail" data-text="heroDetail">Kessler Deep Research Annex sudah ditutup. Di balik pintu yang terkunci, Subject 0 masih memburu siapa pun yang masuk.</p>
           <div class="hero-actions">
             <a class="button button-red" href="#unduh"><span data-text="heroDownload">Unduh gratis</span><span aria-hidden="true">↓</span></a>
-            <a class="quiet-link" href="#game" data-text="heroExplore">Kenali gamenya</a>
+            <a class="quiet-link" href="#game"><span data-text="heroExplore">Kenali gamenya</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
-
+        <p class="shot-label"><span>The Hollow</span><span data-text="observationRoom">Ruang observasi</span></p>
       </div>
     </section>
 
+    <div class="game-strip">
+      <ul class="frame">
+        <li data-text="firstPerson">Sudut pandang orang pertama</li>
+        <li data-text="coop">Solo atau co-op hingga 3 pemain</li>
+        <li data-text="mapCount">10 map</li>
+      </ul>
+    </div>
+
     <section class="overview section" id="game" aria-labelledby="game-title">
       <div class="frame overview-layout">
-        <h2 id="game-title" data-text="gameTitle">Keluar dari Kessler.</h2>
-        <div>
+        <div class="overview-copy">
+          <h2 id="game-title" data-text="gameTitle">Keluar dari Kessler.</h2>
           <p class="section-body" data-text="gameBody">Susuri fasilitas yang ditinggalkan, baca dokumen temuanmu, dan pecahkan teka-teki untuk membuka jalan keluar. Tata ruang dan kode pintu bisa berubah di setiap permainan.</p>
-          <ul class="game-details">
-            <li><span data-text="firstPerson">Sudut pandang orang pertama</span></li>
-            <li><span data-text="coop">Solo atau co-op hingga 3 pemain</span></li>
-          </ul>
         </div>
+        <figure class="overview-shot">
+          <img src="assets/hospital-wing.webp" alt="Koridor Hospital Wing terlihat dari sudut pandang pemain"
+            data-alt="hospitalShot" width="1040" height="586" loading="lazy" decoding="async">
+          <figcaption><span>Hospital Wing</span><span data-text="gameplay">Cuplikan gameplay</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -76,7 +86,6 @@
       <div class="frame">
         <div class="section-heading">
           <h2 id="maps-title" data-text="mapsTitle">Lokasi</h2>
-
         </div>
         <div class="map-browser">
           <figure class="map-view" id="map-view" aria-live="polite" aria-atomic="true">
@@ -123,21 +132,21 @@
             <h3>Windows</h3>
             <p data-text="windowsNote">File EXE yang bisa langsung dijalankan.</p>
             <a class="download-link" href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.exe">
-              <span><span data-text="windowsAction">Unduh EXE</span><small data-file="ROOMZERO.exe"></small></span><span aria-hidden="true">↓</span>
+              <span data-text="windowsAction">Unduh EXE</span><small data-file="ROOMZERO.exe"></small><span class="download-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li class="download-card" data-platform="android">
             <h3>Android</h3>
             <p data-text="androidNote">Unduh APK dan buka filenya di perangkat Android.</p>
             <a class="download-link" href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO.apk">
-              <span><span data-text="androidAction">Unduh APK</span><small data-file="ROOMZERO.apk"></small></span><span aria-hidden="true">↓</span>
+              <span data-text="androidAction">Unduh APK</span><small data-file="ROOMZERO.apk"></small><span class="download-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li class="download-card" data-platform="ios">
             <h3>iOS</h3>
             <p data-text="iosNote">IPA tanpa tanda tangan untuk dipasang lewat AltStore atau Sideloadly.</p>
             <a class="download-link" href="https://github.com/Pinc3ng/roomzero-download/releases/latest/download/ROOMZERO-unsigned.ipa">
-              <span><span data-text="iosAction">Unduh IPA</span><small data-file="ROOMZERO-unsigned.ipa"></small></span><span aria-hidden="true">↓</span>
+              <span data-text="iosAction">Unduh IPA</span><small data-file="ROOMZERO-unsigned.ipa"></small><span class="download-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
         </ul>
