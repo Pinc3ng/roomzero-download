@@ -21,4 +21,4 @@ Scan to open the page on a phone:
 The builds are updated automatically whenever the game changes. This repository only holds the download page;
 the game's source code is private.
 
-Created by Vincent, Leonardo Angkasa and Giliant Chandra. The download page uses Archivo Narrow, Instrument Sans, and Noto Sans SC from Google Fonts under the SIL Open Font License.
+Created by Vincent, Leonardo Angkasa and Giliant Chandra. The download page uses Archivo Narrow, Instrument Sans, and Noto Sans SC from Google Fonts under the SIL Open Font License. The ROOMZERO wordmark and archive heading use New Rocker by Pablo Impallari, Brenda Gallo, and Rodrigo Fuenzalida. See [the font license](assets/new-rocker-OFL.txt).

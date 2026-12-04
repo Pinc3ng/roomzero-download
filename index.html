@@ -9,20 +9,22 @@
   <meta property="og:title" content="ROOMZERO">
   <meta property="og:description" content="Keluar dari Kessler Deep Research Annex. Unduh ROOMZERO untuk Windows, Android, dan iOS.">
   <meta property="og:image" content="https://playroomzero.vercel.app/assets/key-art.webp">
-  <link rel="icon" href="assets/icon.png">
+  <link rel="icon" href="assets/roomzero-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="main.js?v=9" defer></script>
+  <link rel="preload" href="assets/new-rocker-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="main.js?v=10" defer></script>
 </head>
 <body class="download-site" id="top">
   <a class="skip" href="#main" data-text="skip">Lewati ke konten</a>
   <header class="site-header">
     <div class="frame header-layout">
-      <a class="wordmark" href="#top" aria-label="ROOMZERO">ROOM<span>ZERO</span></a>
+      <a class="wordmark brand-logo" href="#top" aria-label="ROOMZERO">ROOM<span class="logo-accent">ZER<span class="logo-zero">O</span></span></a>
       <nav class="site-nav" aria-label="Navigasi utama" data-label="nav">
         <a href="#game" data-text="navGame">Game</a>
+        <a href="#cerita" data-text="navStory">Cerita</a>
         <a href="#denah" data-text="navMaps">Lokasi</a>
         <a href="#penghuni" data-text="navEntities">Entitas</a>
       </nav>
@@ -48,7 +50,7 @@
       <div class="frame hero-layout">
         <div class="hero-copy">
           <p class="eyebrow" data-text="genre">Survival horror psikologis</p>
-          <h1 id="hero-title">ROOMZERO</h1>
+          <h1 class="brand-logo" id="hero-title">ROOM<span class="logo-accent">ZER<span class="logo-zero">O</span></span></h1>
           <p class="hero-tagline" data-text="heroLine">Sesuatu masih hidup di bawah sana.</p>
           <p class="hero-detail" data-text="heroDetail">Kessler Deep Research Annex sudah ditutup. Di balik pintu yang terkunci, Subject 0 masih memburu siapa pun yang masuk.</p>
           <div class="hero-actions">
@@ -79,6 +81,36 @@
             data-alt="hospitalShot" width="1040" height="586" loading="lazy" decoding="async">
           <figcaption><span>Hospital Wing</span><span data-text="gameplay">Cuplikan gameplay</span></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section story" id="cerita" aria-labelledby="story-title">
+      <div class="frame">
+        <header class="story-heading">
+          <p class="eyebrow" data-text="storyFile">Arsip Kessler</p>
+          <h2 id="story-title" data-text="storyTitle">Berkas Room Zero</h2>
+        </header>
+        <div class="story-layout">
+          <figure class="story-picture">
+            <img src="assets/kessler-reactor.webp" alt="Reaktor Kessler menyala di ruangan gelap"
+              data-alt="reactorAlt" width="1000" height="562" loading="lazy" decoding="async">
+            <figcaption data-text="reactorCaption">Reaktor Kessler</figcaption>
+          </figure>
+          <div class="story-log">
+            <article>
+              <h3 data-text="fireTitle">Malam kebakaran</h3>
+              <p data-text="fireText">Sebelas tahun lalu, kebakaran menewaskan sembilan petugas jaga di Kessler Deep Research Annex. Itulah yang tertulis di laporan. Nama ruangan yang mereka jaga, Room Zero, tidak pernah disebut.</p>
+            </article>
+            <article>
+              <h3 data-text="experimentTitle">Suara dari pengeras suara</h3>
+              <p data-text="experimentText">Para peneliti mencoba menyalin pikiran manusia ke jaringan fasilitas. Suatu malam, Subject 0 mengigau. Keesokan paginya, pengeras suara mengulang kata-katanya dengan suara yang sama. Permintaan untuk menghentikan eksperimen ditolak.</p>
+            </article>
+            <article>
+              <h3 data-text="signalTitle">Sinyal kedua</h3>
+              <p data-text="signalText">Fasilitas disegel. Reaktornya tetap hangat. Kini suar darurat menyala lagi, dan seseorang yang mengaku sebagai VECTOR mengirim teknisi untuk mengambil tiga modul data. Dari radio, suara yang seharusnya sudah lama diam mulai menjawab.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -167,7 +199,7 @@
 
   <footer class="site-footer">
     <div class="frame footer-layout">
-      <a class="wordmark" href="#top" aria-label="ROOMZERO">ROOM<span>ZERO</span></a>
+      <a class="wordmark brand-logo" href="#top" aria-label="ROOMZERO">ROOM<span class="logo-accent">ZER<span class="logo-zero">O</span></span></a>
       <p>Vincent, Leonardo Angkasa, Giliant Chandra</p>
       <a href="https://github.com/Pinc3ng/roomzero-download/releases" data-text="releases">Riwayat rilis</a>
     </div>

@@ -12,6 +12,17 @@
       skip: "Lewati ke konten", nav: "Navigasi utama", language: "Pilih bahasa", navGame: "Game", navMaps: "Lokasi", navEntities: "Entitas", navDownload: "Unduh",
       genre: "Survival horror psikologis", heroLine: "Sesuatu masih hidup di bawah sana.",
       heroDetail: "Kessler Deep Research Annex sudah ditutup. Di balik pintu yang terkunci, Subject 0 masih memburu siapa pun yang masuk.",
+      navStory: "Cerita",
+      storyFile: "Arsip Kessler",
+      storyTitle: "Berkas Room Zero",
+      reactorAlt: "Reaktor Kessler menyala di ruangan gelap",
+      reactorCaption: "Reaktor Kessler",
+      fireTitle: "Malam kebakaran",
+      fireText: "Sebelas tahun lalu, kebakaran menewaskan sembilan petugas jaga di Kessler Deep Research Annex. Itulah yang tertulis di laporan. Nama ruangan yang mereka jaga, Room Zero, tidak pernah disebut.",
+      experimentTitle: "Suara dari pengeras suara",
+      experimentText: "Para peneliti mencoba menyalin pikiran manusia ke jaringan fasilitas. Suatu malam, Subject 0 mengigau. Keesokan paginya, pengeras suara mengulang kata-katanya dengan suara yang sama. Permintaan untuk menghentikan eksperimen ditolak.",
+      signalTitle: "Sinyal kedua",
+      signalText: "Fasilitas disegel. Reaktornya tetap hangat. Kini suar darurat menyala lagi, dan seseorang yang mengaku sebagai VECTOR mengirim teknisi untuk mengambil tiga modul data. Dari radio, suara yang seharusnya sudah lama diam mulai menjawab.",
       observationRoom: "Ruang observasi", gameplay: "Cuplikan gameplay", hospitalShot: "Koridor Hospital Wing terlihat dari sudut pandang pemain",
       heroDownload: "Unduh gratis", heroExplore: "Kenali gamenya", gameTitle: "Keluar dari Kessler.",
       gameBody: "Susuri fasilitas yang ditinggalkan, baca dokumen temuanmu, dan pecahkan teka-teki untuk membuka jalan keluar. Tata ruang dan kode pintu bisa berubah di setiap permainan.",
@@ -48,6 +59,17 @@
       skip: "Skip to content", nav: "Main navigation", language: "Choose language", navGame: "Game", navMaps: "Locations", navEntities: "Entities", navDownload: "Download",
       genre: "Psychological survival horror", heroLine: "Something is still alive down there.",
       heroDetail: "The Kessler Deep Research Annex was sealed off. Behind locked doors, Subject 0 still hunts whoever comes inside.",
+      navStory: "Story",
+      storyFile: "Kessler Archive",
+      storyTitle: "The Room Zero File",
+      reactorAlt: "The Kessler reactor glowing in a dark chamber",
+      reactorCaption: "Kessler Reactor",
+      fireTitle: "The night of the fire",
+      fireText: "Eleven years ago, a fire killed nine night-shift guards at the Kessler Deep Research Annex. That's what the report says. It never names the room they were guarding. Room Zero.",
+      experimentTitle: "The voice on the speakers",
+      experimentText: "The researchers tried to copy a human mind into the facility's network. One night, Subject 0 spoke in her sleep. The next morning, the speakers repeated her words in the same voice. A request to stop the experiment was denied.",
+      signalTitle: "The second signal",
+      signalText: "The facility was sealed, but the reactor stayed warm. Now the emergency beacon is back on, and someone calling themselves VECTOR has sent a technician to recover three data modules. On the radio, a voice that should have gone quiet years ago answers back.",
       observationRoom: "Observation room", gameplay: "Gameplay screenshot", hospitalShot: "Hospital Wing corridor viewed from the player’s perspective",
       heroDownload: "Download free", heroExplore: "Explore the game", gameTitle: "Escape Kessler.",
       gameBody: "Search the abandoned facility, piece together what happened, and solve puzzles to open a way out. Room layouts and door codes can change from one run to the next.",
@@ -84,6 +106,17 @@
       skip: "跳到正文", nav: "主导航", language: "选择语言", navGame: "游戏介绍", navMaps: "地点", navEntities: "怪物", navDownload: "下载",
       genre: "心理生存恐怖", heroLine: "地下还有东西活着。",
       heroDetail: "凯斯勒地下研究设施早已封闭。锁住的门后，零号实验体仍在猎杀每一个闯入者。",
+      navStory: "故事",
+      storyFile: "凯斯勒档案",
+      storyTitle: "零号房间档案",
+      reactorAlt: "凯斯勒反应堆在昏暗的舱室里发光",
+      reactorCaption: "凯斯勒反应堆",
+      fireTitle: "失火之夜",
+      fireText: "十一年前，凯斯勒地下研究设施发生火灾，九名夜班警卫丧生。报告是这么写的，却从未提及他们奉命看守的地方——零号房间。",
+      experimentTitle: "扬声器里的声音",
+      experimentText: "研究人员试图把人的意识复制到设施的控制网络里。某个夜晚，零号实验体说了梦话。第二天一早，扬声器用同一个声音重复了她的话。停止实验的请求被拒绝了。",
+      signalTitle: "第二道信号",
+      signalText: "研究设施被封闭，反应堆却一直温热。如今紧急信标再次亮起，一个自称 VECTOR 的人派来一名技术员，要求取回三个数据模块。无线电里，一个早该沉寂的声音突然有了回应。",
       observationRoom: "观察室", gameplay: "游戏实机截图", hospitalShot: "从玩家视角看到的医院病区走廊",
       heroDownload: "免费下载", heroExplore: "了解游戏", gameTitle: "逃离凯斯勒。",
       gameBody: "探索废弃的研究设施，从散落的文件中拼凑真相，破解谜题，打开逃生通道。房间布局和门锁密码可能随每次游玩而改变。",
@@ -271,6 +304,16 @@
     if (Number.isFinite(latest)) timestamp = new Date(latest);
     showRelease();
   }).catch(() => { /* The download links work without release metadata. */ });
+
+  const story = el("cerita");
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      story.classList.add("story-in-view");
+      observer.disconnect();
+    }, { rootMargin: "0px 0px -15% 0px" });
+    observer.observe(story);
+  }
 
   const copy = el("copy");
   let resetCopy;
